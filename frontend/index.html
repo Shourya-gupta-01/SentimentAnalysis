@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Semantic Analysis</title>
+    <meta name="description" content="AI-powered sentiment analysis tool. Analyze text, PDF, and CSV reviews with interactive dashboards and visualizations.">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+    <main class="container">
+        <div class="card">
+            <div class="head">
+                <h1>Semantic Analysis</h1>
+                <span></span>
+            </div>
+            <p class="quote">
+                Transforming code into reliable understanding.
+            </p>
+
+            <!-- Tab Navigation -->
+            <div class="tabs" id="tabs">
+                <button class="tab-btn active" data-tab="text" id="tabText">Text Analysis</button>
+                <button class="tab-btn" data-tab="pdf" id="tabPdf">PDF Upload</button>
+                <button class="tab-btn" data-tab="csv" id="tabCsv">CSV Upload</button>
+            </div>
+
+            <!-- Text Analysis Tab (Original UI preserved) -->
+            <div class="tab-content active" id="content-text">
+                <div class="input-box">
+                    <input type="text" id="textInput"
+                        placeholder="Enter your text here...">
+                    <button id="analyzeBtn">Analyze</button>
+                </div>
+                <div id="output"></div>
+            </div>
+
+            <!-- PDF Upload Tab -->
+            <div class="tab-content" id="content-pdf">
+                <div class="upload-zone" id="pdfDropZone">
+                    <div class="upload-icon">
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                            <polyline points="14 2 14 8 20 8"/>
+                            <line x1="12" y1="18" x2="12" y2="12"/>
+                            <polyline points="9 15 12 12 15 15"/>
+                        </svg>
+                    </div>
+                    <p class="upload-text">Drag & drop your <strong>PDF</strong> file here</p>
+                    <p class="upload-subtext">or click to browse</p>
+                    <input type="file" id="pdfFileInput" accept=".pdf" hidden>
+                </div>
+                <div class="file-info" id="pdfFileInfo"></div>
+                <button class="analyze-file-btn" id="analyzePdfBtn" disabled>Analyze PDF</button>
+            </div>
+
+            <!-- CSV Upload Tab -->
+            <div class="tab-content" id="content-csv">
+                <div class="upload-zone" id="csvDropZone">
+                    <div class="upload-icon">
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                            <polyline points="14 2 14 8 20 8"/>
+                            <line x1="12" y1="18" x2="12" y2="12"/>
+                            <polyline points="9 15 12 12 15 15"/>
+                        </svg>
+                    </div>
+                    <p class="upload-text">Drag & drop your <strong>CSV</strong> file here</p>
+                    <p class="upload-subtext">or click to browse</p>
+                    <input type="file" id="csvFileInput" accept=".csv" hidden>
+                </div>
+                <div class="file-info" id="csvFileInfo"></div>
+                <button class="analyze-file-btn" id="analyzeCsvBtn" disabled>Analyze CSV</button>
+            </div>
+
+            <!-- Loading Spinner -->
+            <div class="loader-container" id="loader" style="display:none;">
+                <div class="loader-spinner"></div>
+                <p class="loader-text">Analyzing sentiments...</p>
+            </div>
+        </div>
+
+        <!-- Dashboard (appears after bulk analysis) -->
+        <div class="dashboard" id="dashboard" style="display:none;">
+            <h2 class="dashboard-title">Analysis Dashboard</h2>
+
+            <!-- Summary Cards -->
+            <div class="summary-cards" id="summaryCards"></div>
+
+            <!-- Charts Row -->
+            <div class="charts-row">
+                <div class="chart-panel">
+                    <h3>Sentiment Distribution</h3>
+                    <div class="chart-wrapper">
+                        <canvas id="sentimentPieChart"></canvas>
+                    </div>
+                </div>
+                <div class="chart-panel">
+                    <h3>Label Analysis</h3>
+                    <div class="chart-wrapper">
+                        <canvas id="labelBarChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Best / Worst Labels -->
+            <div class="insights-row" id="insightsRow"></div>
+
+            <!-- Topic Sentiment Analysis -->
+            <div class="chart-panel full-width" id="topicChartPanel" style="margin-bottom:24px;">
+                <h3>Topic-wise Sentiment Analysis</h3>
+                <p class="chart-subtitle">Which topics received the best and worst sentiments</p>
+                <div class="chart-wrapper" style="max-height:400px;">
+                    <canvas id="topicSentimentChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Topic Insights -->
+            <div class="insights-row" id="topicInsightsRow"></div>
+
+            <!-- Reviews Table -->
+            <div class="table-panel">
+                <h3>Review Details</h3>
+                <div class="table-wrapper">
+                    <table id="reviewsTable">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Review</th>
+                                <th>Topics</th>
+                                <th>Sentiment</th>
+                                <th>Confidence</th>
+                            </tr>
+                        </thead>
+                        <tbody id="reviewsTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
